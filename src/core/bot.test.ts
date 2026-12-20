@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import config from '../../config.ts'
 import { createHandler } from '../../handler.ts'
-import { readYae } from '../lib/yae.ts'
+import { readOwner } from '../lib/yae.ts'
 import { loadCommands } from './commands.ts'
 import type { Client, Content, Incoming } from '../types/bot.ts'
 
@@ -69,8 +69,11 @@ test('Lee literales de Yae sin ejecutar el archivo', t => {
   const dir = mkdtempSync(join(tmpdir(), 'miyako-'))
   t.after(() => rmSync(dir, { recursive: true, force: true }))
   const path = join(dir, 'config.ts')
+  assert.equal(readOwner(path), '')
+  writeFileSync(path, 'global.owner = 123')
+  assert.equal(readOwner(path), '')
   writeFileSync(path, ["throw new Error()", "global.owner = '" + owner + "';", 'global.key = "prueba";'].join('\r\n'))
-  assert.deepEqual(readYae(path), { owner, key: 'prueba' })
+  assert.equal(readOwner(path), owner)
 })
 
 test('Libera el cupo al completar un comando y limita los identificadores', async () => {
@@ -81,4 +84,14 @@ test('Libera el cupo al completar un comando y limita los identificadores', asyn
   await handle(client, message('2', '.ping'))
   await handle(client, message('1', '.ping'))
   assert.equal(sent.length, 3)
+})
+
+test('Sin owner funcionan los comandos públicos y se deniegan los privados', async () => {
+  const { client, sent } = fixture()
+  const restricted = { name: 'privado', description: '', ownerOnly: true, async run() { assert.fail() } }
+  const handle = createHandler({ ...config, owner: '', owners: [], public: true }, [...commands, restricted])
+  await handle(client, message('x', '.status'))
+  await handle(client, message('y', '.privado'))
+  assert.match(JSON.stringify(sent[0]), /RAM/)
+  assert.deepEqual(sent[1], { text: config.messages.owner })
 })

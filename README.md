@@ -6,29 +6,20 @@ Bot de WhatsApp en TypeScript con [Yae-Baileys](https://github.com/Abrahan987/Ya
 
 ## Arranque
 
-Si Miyako-MD y Yae-Miku-Bot están juntos en el escritorio, abre PowerShell en Miyako-MD y ejecuta
+Abre PowerShell en la carpeta del bot.
 
 ```powershell
 npm.cmd install
-$env:YAE_CONFIG = "../Yae-Miku-Bot/config.ts"
-npm.cmd run build
-npm.cmd test
 npm.cmd start
 ```
 
-Escanea el QR de la terminal desde Dispositivos vinculados. La sesión se guarda en `storage/session/`. Usa almacenamiento persistente en el servidor y conserva la sesión en privado.
+Escanea el QR en Dispositivos vinculados. La sesión queda en `storage/session/`. Conserva esa carpeta en privado y usa almacenamiento persistente.
 
 ## Configuración
 
-Para conservar la ruta al reiniciar, crea un archivo local `.env` en la raíz de Miyako con esta línea
+Ajusta el nombre, los prefijos, el banner y el estilo en `config.ts`. Los comandos públicos funcionan sin configurar un owner. Los comandos exclusivos quedan bloqueados hasta que indiques uno.
 
-```dotenv
-YAE_CONFIG=../Yae-Miku-Bot/config.ts
-```
-
-Usa solo una copia local de confianza. Al iniciar, Miyako lee las asignaciones literales de `global.owner` y `global.key` sin ejecutar el archivo de Yae. Si Yae está en otro servidor, define `MIYAKO_OWNER` (número internacional) y `STELLAR_KEY` en el panel del servidor y omite `YAE_CONFIG`. Estas variables tienen prioridad. La clave solo se necesita para Stellar. Nunca publiques el archivo .env.
-
-Edita `config.ts` para personalizar nombre, prefijos, owners adicionales, acceso público, banner, estilo, límites y rutas de API. Un banner vacío activa el menú de texto. Reinicia para aplicar cambios o usa `npm run dev` durante el desarrollo. El modo dev reinicia el proceso al editar archivos importados.
+Puedes usar la variable de entorno `MIYAKO_OWNER` con tu número internacional. Si ya tienes una copia de confianza de Yae, `YAE_CONFIG` permite leer el owner de su `config.ts`. Si la ruta no existe, Miyako inicia igualmente. El archivo `.env` del repositorio contiene solo una ruta de ejemplo y es público. Nunca escribas claves allí.
 
 ## Comandos
 
@@ -56,4 +47,4 @@ export default defineCommand({
 })
 ```
 
-Usa `ownerOnly: true` para limitar un comando. El contexto incluye `stellar`, por ejemplo `await stellar('interaction', { inter: 'slap' })` devuelve una respuesta HTTP. Las rutas de la API están disponibles para plugins, sin comandos de descarga activados.
+Usa `ownerOnly: true` para limitar un comando.

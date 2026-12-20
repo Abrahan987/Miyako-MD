@@ -8,8 +8,8 @@
     "node": ">=24"
   },
   "scripts": {
-    "start": "node --env-file-if-exists=.env index.ts",
-    "dev": "node --watch --env-file-if-exists=.env index.ts",
+    "start": "node index.ts",
+    "dev": "node --watch index.ts",
     "build": "tsc --noEmit",
     "test": "node --test src/core/bot.test.ts"
   },

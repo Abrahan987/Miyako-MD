@@ -1,5 +1,4 @@
 import type { Config } from '../../config.ts'
-import type { stellar } from '../lib/stellar.ts'
 
 export interface MessageKey {
   remoteJid?: string
@@ -36,7 +35,6 @@ export interface Context {
   reply(text: string): Promise<unknown>
   send(body: Content): Promise<unknown>
   format(title: string, lines: string[]): string
-  stellar: typeof stellar
 }
 
 export interface Command {
